@@ -1,5 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 * {
-    background-color: #1e1e1e;
+    /* background-color: #1e1e1e; */
     color: #fff;
     font-family: 'Axiforma', sans-serif;
 }
@@ -12,4 +16,5 @@
         url('/static/assets/fonts/Axiforma-Regular.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
-  }
+}
+

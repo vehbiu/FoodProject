@@ -1,17 +1,14 @@
-from fastapi import FastAPI, Request
-from fastapi.templating import Jinja2Templates
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import HTMLResponse, JSONResponse
+from db import User
+from quart import Quart, render_template as render
 
-app = FastAPI()
-app.mount("/static", StaticFiles(directory="static"), name="static")
-templ = Jinja2Templates(directory="templates")
+app = Quart(__name__)
 
 
-@app.get("/", response_class=HTMLResponse)
-async def read_item(request: Request):
-    return templ.TemplateResponse("index.html", {"request": request})
+@app.route("/")
+async def index():
+    return await render("index.html")
+
+
 
 if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run("main:app", host="localhost", port=8000, reload=True, workers=100)
+    app.run(host="localhost", port=8000, debug=True)
