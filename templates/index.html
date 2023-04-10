@@ -1,21 +1,6 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reciepe Tracker</title>
-    <link rel="stylesheet" href="/static/assets/style/global.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body>
-    {% include "includes/navbar.html" %}
-    <h1 class="text-3xl font-bold underline text-center mt-5">
-        j
-    </h1>
-</body>
-<script>
-    // setInterval(() => {
-    //     window.location.reload();
-    // }, 1000)
-</script>
-</html>
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+    <h1 class="text-center">Welcome!</h1>
+    <p class="text-center">Click the <a class="btn btn-primary" href="/auth/login">Login</a> or &nbsp;<a class="btn btn-primary" href="/auth/signup">Sign-up</a> buttons to Continue</p>
+{% endblock %}

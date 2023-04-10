@@ -17,7 +17,7 @@ class FindBy(Enum):
 @dataclass
 class User:
     _id: ObjectId
-    name: str
+    uname: str
     passw: str
     email: str
 
@@ -44,6 +44,6 @@ class User:
                 
 
     @classmethod
-    def create_new(cls, name, passw, email):
-        users.insert_one({"name": name, "passw": passw, "email": email.lower()})
-        return cls(ObjectId(), name, passw, email)
+    def create_new(cls, uname, passw, email):
+        data = users.insert_one({"uname": uname, "passw": passw, "email": email.lower()})
+        return cls(data.inserted_id, uname, passw, email)
